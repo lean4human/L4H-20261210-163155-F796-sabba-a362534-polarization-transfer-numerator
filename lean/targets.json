@@ -24,6 +24,30 @@
           "value": "该猜想询问绝热上界的既约分子是否总能给出两种极化转移上界之比的既约分母。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes its boundary n = 1 and excludes n = 0. At n = 1 and n = 2 the listed bounds are one, covering the first odd and even indices.",
+        "correspondence": {
+          "conclusion": "The target states the universal equality with the numerator of g(n) on the left and the denominator of the whole quotient on the right.",
+          "correspondence": "The README and the actual English and Chinese publication statements preserve the same formulas and domain. The Lean bodies implement the displayed powers, factors and choose arguments, then use the normalized projections.",
+          "definitions": "COMMENTS formulas (1)–(4) supply the two parity branches of each rational function. The displayed fractions support taking both projections in lowest terms.",
+          "hypotheses": "The OFFSET and the linked table start the range at one. The mathematical domain is all positive natural indices and all evaluations are rational.",
+          "reviewer": "site-review-oUVMQ67K6nKa8AvgZqajaYKzP92SMsnTCK8v1Z1wBAA",
+          "scope": "The target covers the one final conjecture in the entry. The sequence a(n), related identities, sequence references and spin-physics derivations provide context for its statement.",
+          "source_statement": "The last sentence of OEIS A362534 COMMENTS conjectures equality between the numerator of g(n) and the denominator of f(n)/g(n)."
+        },
+        "dependencies": "The target uses Mathlib natural binomial coefficients, integer-exponent rational powers, rational arithmetic and the canonical numerator and denominator operations.",
+        "domains": "Indices are natural numbers restricted by 1 ≤ n. The bounds and quotient lie in the rationals, with the denominator cast into the integers for comparison.",
+        "evidence": {
+          "audit_sha256": "946ec127002300bd29ba59157830487698efd9da6d14de071b9184fbc291918e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5011b619bb04d6e093a3795e07a65e693cc3067f93f01ecc737313c090d9148"
+        },
+        "nonvacuity": "The premise holds at one. For every positive n the selected binomial coefficient is strictly below the total 2^n, so the adiabatic divisor is positive.",
+        "preparer": "site-publication-34c9839cae99f105cedfc31478dd441e0aecac64",
+        "reviewer": "site-review-oUVMQ67K6nKa8AvgZqajaYKzP92SMsnTCK8v1Z1wBAA",
+        "source_sha256": "82742f417006483ce9192833f6886b06d01b27d2bf704976b56c1f879cf6425d",
+        "target_digest": "78ac17a5922851d7302e3109d927bcc7cc20a65d24333ca75fb7bd9ef9f6a265"
+      },
       "source": {
         "authors": [
           "Mohamed Sabba"
@@ -34,7 +58,7 @@
         "revision": "34c9839cae99f105cedfc31478dd441e0aecac64",
         "sha256": "82742f417006483ce9192833f6886b06d01b27d2bf704976b56c1f879cf6425d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78ac17a5922851d7302e3109d927bcc7cc20a65d24333ca75fb7bd9ef9f6a265"
     }
   }
