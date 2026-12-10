@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index satisfies $n\\in\\mathbb{N}$ and $n\\geq 1$. Both bounds and their ratio are evaluated as rational numbers, with numerator and denominator taken after reduction.",
+      "id": "positive-index",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n → (sabbaA362534g n).num = ((sabbaA362534f n / sabbaA362534g n).den : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf(n)=\\begin{cases}\n2^{1-n}n\\binom{n-1}{n/2},& n\\text{ is even},\\\\\n2^{1-n}n\\binom{n-1}{(n-1)/2},& n\\text{ is odd},\n\\end{cases}\n$$",
+      "id": "symmetry-bound",
+      "lean_fragment": "def sabbaA362534f (n : ℕ) : ℚ :=\n  if n % 2 = 0 then (2 : ℚ) ^ ((1 : ℤ) - n) * n * (n - 1).choose (n / 2)\n  else (2 : ℚ) ^ ((1 : ℤ) - n) * n * (n - 1).choose ((n - 1) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\ng(n)=\\begin{cases}\n2\\left(1-2^{-n}\\binom{n}{n/2}\\right),& n\\text{ is even},\\\\\n2\\left(1-2^{-n}\\binom{n}{(n-1)/2}\\right),& n\\text{ is odd}.\n\\end{cases}\n$$",
+      "id": "adiabatic-bound",
+      "lean_fragment": "def sabbaA362534g (n : ℕ) : ℚ :=\n  if n % 2 = 0 then 2 * (1 - (2 : ℚ) ^ (-(n : ℤ)) * n.choose (n / 2))\n  else 2 * (1 - (2 : ℚ) ^ (-(n : ℤ)) * n.choose ((n - 1) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a rational number $q$, let $\\operatorname{num}(q)$ and $\\operatorname{den}(q)$ be its numerator and positive denominator in lowest terms. Is it true that for every integer $n\\geq 1$,\n$$\\operatorname{num}(g(n))=\\operatorname{den}\\left(\\frac{f(n)}{g(n)}\\right).$$",
+      "id": "reduced-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (sabbaA362534g n).num = ((sabbaA362534f n / sabbaA362534g n).den : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34c9839cae99f105cedfc31478dd441e0aecac64",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target records the two parity-dependent rational bounds and the universal equality relating a reduced numerator to a reduced denominator.",
+      "credit": "Mohamed Sabba posed the conjecture in OEIS A362534 in 2023. TrureTuring’s separately cited declaration supplies the later counterexample at index nineteen.",
+      "motivation": "The two bounds describe polarization transfer in AX_n spin systems. Their exact rational values raise an arithmetic question about reduction at every positive index.",
+      "statement": "For each positive integer $n$, define the symmetry-constrained bound $f(n)$ and the adiabatic bound $g(n)$ for polarization transfer in an $AX_n$ spin-$1/2$ system by\n\n$$\nf(n)=\\begin{cases}\n2^{1-n}n\\binom{n-1}{n/2},& n\\text{ is even},\\\\\n2^{1-n}n\\binom{n-1}{(n-1)/2},& n\\text{ is odd},\n\\end{cases}\n$$\n\n$$\ng(n)=\\begin{cases}\n2\\left(1-2^{-n}\\binom{n}{n/2}\\right),& n\\text{ is even},\\\\\n2\\left(1-2^{-n}\\binom{n}{(n-1)/2}\\right),& n\\text{ is odd}.\n\\end{cases}\n$$\n\nFor a rational number $q$, let $\\operatorname{num}(q)$ and $\\operatorname{den}(q)$ be its numerator and positive denominator in lowest terms. Is it true that for every integer $n\\geq 1$,\n$$\\operatorname{num}(g(n))=\\operatorname{den}\\left(\\frac{f(n)}{g(n)}\\right).$$",
+      "title": "Sabba’s OEIS A362534 numerator conjecture for polarization-transfer bounds"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 陈述按指标奇偶定义两种有理数上界，并对每个正整数指标要求绝热上界的既约分子等于两种上界之比的正分母。",
+      "credit": "Mohamed Sabba 于 2023 年在 OEIS A362534 提出猜想。另行引用的 TrureTuring 固定声明记录指标为 19 的反例。",
+      "motivation": "极化转移的对称性约束上界与绝热上界都可按有理数精确计算。该猜想询问两种上界约分后所得的分子和分母之间是否存在普遍关系。",
+      "statement": "对于每个正整数 $n$，定义 $AX_n$ 自旋 $1/2$ 系统中极化转移的对称性约束上界 $f(n)$ 与绝热上界 $g(n)$ 如下。\n\n$$\nf(n)=\\begin{cases}\n2^{1-n}n\\binom{n-1}{n/2},& n\\text{ 为偶数},\\\\\n2^{1-n}n\\binom{n-1}{(n-1)/2},& n\\text{ 为奇数},\n\\end{cases}\n$$\n\n$$\ng(n)=\\begin{cases}\n2\\left(1-2^{-n}\\binom{n}{n/2}\\right),& n\\text{ 为偶数},\\\\\n2\\left(1-2^{-n}\\binom{n}{(n-1)/2}\\right),& n\\text{ 为奇数}.\n\\end{cases}\n$$\n\n对有理数 $q$，记 $\\operatorname{num}(q)$ 和 $\\operatorname{den}(q)$ 分别为其既约分数的分子和正分母。是否对每个整数 $n\\geq 1$ 都有\n$$\\operatorname{num}(g(n))=\\operatorname{den}\\left(\\frac{f(n)}{g(n)}\\right).$$",
+      "title": "Sabba 关于极化转移上界的 OEIS A362534 分子猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-163155-F796-sabba-a362534-polarization-transfer-numerator",
+  "review_scope": {
+    "boundary_cases": "The domain includes its boundary n = 1 and excludes n = 0. At n = 1 and n = 2 the listed bounds are one, covering the first odd and even indices.",
+    "correspondence": {
+      "conclusion": "The target states the universal equality with the numerator of g(n) on the left and the denominator of the whole quotient on the right.",
+      "correspondence": "The README and the actual English and Chinese publication statements preserve the same formulas and domain. The Lean bodies implement the displayed powers, factors and choose arguments, then use the normalized projections.",
+      "definitions": "COMMENTS formulas (1)–(4) supply the two parity branches of each rational function. The displayed fractions support taking both projections in lowest terms.",
+      "hypotheses": "The OFFSET and the linked table start the range at one. The mathematical domain is all positive natural indices and all evaluations are rational.",
+      "reviewer": "site-review-oUVMQ67K6nKa8AvgZqajaYKzP92SMsnTCK8v1Z1wBAA",
+      "scope": "The target covers the one final conjecture in the entry. The sequence a(n), related identities, sequence references and spin-physics derivations provide context for its statement.",
+      "source_statement": "The last sentence of OEIS A362534 COMMENTS conjectures equality between the numerator of g(n) and the denominator of f(n)/g(n)."
+    },
+    "dependencies": "The target uses Mathlib natural binomial coefficients, integer-exponent rational powers, rational arithmetic and the canonical numerator and denominator operations.",
+    "domains": "Indices are natural numbers restricted by 1 ≤ n. The bounds and quotient lie in the rationals, with the denominator cast into the integers for comparison.",
+    "nonvacuity": "The premise holds at one. For every positive n the selected binomial coefficient is strictly below the total 2^n, so the adiabatic divisor is positive.",
+    "preparer": "site-publication-34c9839cae99f105cedfc31478dd441e0aecac64",
+    "reviewer": "site-review-oUVMQ67K6nKa8AvgZqajaYKzP92SMsnTCK8v1Z1wBAA",
+    "source_sha256": "82742f417006483ce9192833f6886b06d01b27d2bf704976b56c1f879cf6425d",
+    "target_digest": "78ac17a5922851d7302e3109d927bcc7cc20a65d24333ca75fb7bd9ef9f6a265"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohamed Sabba"
+    ],
+    "locator": "OEIS A362534, COMMENTS, final sentence: “Conjecture: the numerator of g(n) is the denominator of f(n)/g(n).” Definitions (1)–(4) and OFFSET 1,3 specify the bounds and index range. The listed rational values specify the reduced-fraction reading.",
+    "path": "README.md",
+    "prior_credit": "Mohamed Sabba posed the conjecture in OEIS A362534 (2023). TrureTuring’s fixed formal refutation at revision 5c944556f920f3b2806b458e82866ad0544e7b5b shows that $n=19$ gives $g(19)=\\frac{215955}{131072}$ and $\\frac{f(19)}{g(19)}=\\frac{92378}{43191}$ in lowest terms. Thus $215955\\ne 43191$. The cited theorem refutes the full positive-index conjecture.",
+    "revision": "34c9839cae99f105cedfc31478dd441e0aecac64",
+    "sha256": "82742f417006483ce9192833f6886b06d01b27d2bf704976b56c1f879cf6425d"
+  },
+  "source_digest": "82742f417006483ce9192833f6886b06d01b27d2bf704976b56c1f879cf6425d",
+  "sources": {
+    "README.md": {
+      "sha256": "82742f417006483ce9192833f6886b06d01b27d2bf704976b56c1f879cf6425d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef sabbaA362534f (n : ℕ) : ℚ :=\n  if n % 2 = 0 then (2 : ℚ) ^ ((1 : ℤ) - n) * n * (n - 1).choose (n / 2)\n  else (2 : ℚ) ^ ((1 : ℤ) - n) * n * (n - 1).choose ((n - 1) / 2)\n\ndef sabbaA362534g (n : ℕ) : ℚ :=\n  if n % 2 = 0 then 2 * (1 - (2 : ℚ) ^ (-(n : ℤ)) * n.choose (n / 2))\n  else 2 * (1 - (2 : ℚ) ^ (-(n : ℤ)) * n.choose ((n - 1) / 2))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → (sabbaA362534g n).num = ((sabbaA362534f n / sabbaA362534g n).den : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "78ac17a5922851d7302e3109d927bcc7cc20a65d24333ca75fb7bd9ef9f6a265"
+  },
+  "target_id": "proposition"
+}
