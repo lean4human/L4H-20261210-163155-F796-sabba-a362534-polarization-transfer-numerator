@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-163155-F796-sabba-a362534-polarization-transfer-numerator",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, define the symmetry-constrained bound $f(n)$ and the adiabatic bound $g(n)$ for polarization transfer in an $AX_n$ spin-$1/2$ system by\n\n$$\nf(n)=\\begin{cases}\n2^{1-n}n\\binom{n-1}{n/2},& n\\text{ is even},\\\\\n2^{1-n}n\\binom{n-1}{(n-1)/2},& n\\text{ is odd},\n\\end{cases}\n$$\n\n$$\ng(n)=\\begin{cases}\n2\\left(1-2^{-n}\\binom{n}{n/2}\\right),& n\\text{ is even},\\\\\n2\\left(1-2^{-n}\\binom{n}{(n-1)/2}\\right),& n\\text{ is odd}.\n\\end{cases}\n$$\n\nFor a rational number $q$, let $\\operatorname{num}(q)$ and $\\operatorname{den}(q)$ be its numerator and positive denominator in lowest terms. Is it true that for every integer $n\\geq 1$,\n$$\\operatorname{num}(g(n))=\\operatorname{den}\\left(\\frac{f(n)}{g(n)}\\right).$$",
+          "title": "Sabba’s OEIS A362534 numerator conjecture for polarization-transfer bounds",
+          "value": "The conjecture asks whether the reduced fraction for the adiabatic bound determines the denominator of the ratio of the two polarization-transfer bounds at every positive index."
+        },
+        "zh": {
+          "statement": "对于每个正整数 $n$，定义 $AX_n$ 自旋 $1/2$ 系统中极化转移的对称性约束上界 $f(n)$ 与绝热上界 $g(n)$ 如下。\n\n$$\nf(n)=\\begin{cases}\n2^{1-n}n\\binom{n-1}{n/2},& n\\text{ 为偶数},\\\\\n2^{1-n}n\\binom{n-1}{(n-1)/2},& n\\text{ 为奇数},\n\\end{cases}\n$$\n\n$$\ng(n)=\\begin{cases}\n2\\left(1-2^{-n}\\binom{n}{n/2}\\right),& n\\text{ 为偶数},\\\\\n2\\left(1-2^{-n}\\binom{n}{(n-1)/2}\\right),& n\\text{ 为奇数}.\n\\end{cases}\n$$\n\n对有理数 $q$，记 $\\operatorname{num}(q)$ 和 $\\operatorname{den}(q)$ 分别为其既约分数的分子和正分母。是否对每个整数 $n\\geq 1$ 都有\n$$\\operatorname{num}(g(n))=\\operatorname{den}\\left(\\frac{f(n)}{g(n)}\\right).$$",
+          "title": "Sabba 关于极化转移上界的 OEIS A362534 分子猜想",
+          "value": "该猜想询问绝热上界的既约分子是否总能给出两种极化转移上界之比的既约分母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohamed Sabba"
+        ],
+        "locator": "OEIS A362534, COMMENTS, final sentence: “Conjecture: the numerator of g(n) is the denominator of f(n)/g(n).” Definitions (1)–(4) and OFFSET 1,3 specify the bounds and index range. The listed rational values specify the reduced-fraction reading.",
+        "path": "README.md",
+        "prior_credit": "Mohamed Sabba posed the conjecture in OEIS A362534 (2023). TrureTuring’s fixed formal refutation at revision 5c944556f920f3b2806b458e82866ad0544e7b5b shows that $n=19$ gives $g(19)=\\frac{215955}{131072}$ and $\\frac{f(19)}{g(19)}=\\frac{92378}{43191}$ in lowest terms. Thus $215955\\ne 43191$. The cited theorem refutes the full positive-index conjecture.",
+        "revision": "34c9839cae99f105cedfc31478dd441e0aecac64",
+        "sha256": "82742f417006483ce9192833f6886b06d01b27d2bf704976b56c1f879cf6425d"
+      },
+      "state": "preparing",
+      "target_digest": "78ac17a5922851d7302e3109d927bcc7cc20a65d24333ca75fb7bd9ef9f6a265"
+    }
+  }
 }
