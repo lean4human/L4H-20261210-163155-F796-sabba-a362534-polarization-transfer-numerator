@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The implication excludes zero and includes one. The domain also contains two, so both parity branches are represented.",
+      "clause": "positive-index",
+      "conclusion": "At each admissible index the target asserts the same equality of reduced rational numerator and denominator.",
+      "definitions": "The OEIS OFFSET starts at one, and the index counts the X nuclei. Lean represents that count by a natural number.",
+      "dependencies": "The OEIS OFFSET and the linked table starting at n = 1 establish the starting index. Lean uses the ordinary natural-number order.",
+      "hypotheses": "The condition 1 ≤ n is the only explicit premise on an index. The four source formulas apply on this full domain.",
+      "nonvacuity": "The OEIS lists f(1) and g(1) as one, and the natural index one satisfies the inclusive Lean premise.",
+      "quantifiers": "The target quantifies over every natural n with 1 ≤ n, giving exactly the positive integer indices of the OEIS sequence.",
+      "scope_and_credit": "The domain belongs to Mohamed Sabba’s OEIS A362534 entry from 2023 and applies to its entire final conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the odd branch uses choose(0,0). At n = 2 the even branch uses choose(1,1), with both conventions matching the listed values.",
+      "clause": "symmetry-bound",
+      "conclusion": "The symmetry-constrained bound supplies the numerator of the rational quotient f(n)/g(n) used inside the right-hand denominator operator.",
+      "definitions": "The common factor is 2^(1−n) times n. The choose upper argument is n−1 and the lower argument is n/2 on even n and (n−1)/2 on odd n.",
+      "dependencies": "The definition uses natural binomial coefficients coerced to rationals, with an integer exponent for the rational power of two.",
+      "hypotheses": "The positive index keeps n−1 within the natural numbers. Parity makes the relevant division by two exact in each branch.",
+      "nonvacuity": "The values n = 1 and n = 2 reach the odd and even branches. The source lists f(n) = 1 at both indices.",
+      "quantifiers": "The definition supplies a single rational f(n) for each admissible n, by a parity split covering every positive natural number.",
+      "scope_and_credit": "Sabba records this function in OEIS A362534 COMMENTS formulas (1) and (2), as the symmetry-constrained polarization-transfer bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the odd row uses choose(1,0). At n = 2 the even row uses choose(2,1). Both give the listed value g(n) = 1.",
+      "clause": "adiabatic-bound",
+      "conclusion": "The same adiabatic bound enters the left-hand numerator operator and serves as the divisor of f(n) in the right-hand quotient.",
+      "definitions": "Each branch computes twice the difference between one and 2^(−n) times choose(n,k), with k = n/2 for even n and k = (n−1)/2 for odd n.",
+      "dependencies": "The formula uses natural binomial coefficients, a rational power of two with exponent −n, and rational subtraction and multiplication.",
+      "hypotheses": "For positive n, the binomial sum is 2^n and includes at least one positive term besides the selected term. Thus g(n) is positive.",
+      "nonvacuity": "The first two positive indices instantiate the two branches. For every admissible n the divisor is positive and the quotient is defined.",
+      "quantifiers": "The definition supplies a rational g(n) for every positive index. The parity split applies before selecting the binomial lower argument.",
+      "scope_and_credit": "Sabba records this function in OEIS A362534 COMMENTS formulas (3) and (4), as the adiabatic polarization-transfer bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both bounds and their quotient equal one. For every permitted n the adiabatic bound is positive, so the quotient has a nonzero divisor.",
+      "clause": "reduced-equality",
+      "conclusion": "The left side is the numerator of g(n) and the right side is the denominator of f(n)/g(n). Lean registers this equality as the positive conjecture.",
+      "definitions": "Rat.num yields the reduced numerator of g(n). Rat.den yields the positive reduced denominator of the rational quotient f(n)/g(n), cast to the integers.",
+      "dependencies": "Mathlib’s normalized rational representation supplies both projections. The cast places the natural denominator in the integer type of the numerator.",
+      "hypotheses": "Both functions and their quotient are rational values. Lowest terms govern the two projections, consistent with the fractions listed by the entry.",
+      "nonvacuity": "The lower bound has witnesses and the two rational projections are defined on the stated domain. Index nineteen also satisfies the premise.",
+      "quantifiers": "The equality is the consequent of a single universal quantifier with a positive-index premise. Every positive natural index must satisfy it.",
+      "scope_and_credit": "The final conjecture is credited to Mohamed Sabba. TrureTuring’s fixed separate result supplies the later refutation of this same conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5011b619bb04d6e093a3795e07a65e693cc3067f93f01ecc737313c090d9148",
+  "repository": "lean4human/L4H-20261210-163155-F796-sabba-a362534-polarization-transfer-numerator",
+  "reviewer_operation": "site-review-oUVMQ67K6nKa8AvgZqajaYKzP92SMsnTCK8v1Z1wBAA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes the whole positive-index conjecture from the final OEIS COMMENTS sentence, its four defining formulas, the index start from OFFSET and the lowest-term convention supported by the listed fractions. Four paired excerpts cover the full corresponding Lean target. Formulas (5)–(8) provide identities and a sequence definition, and the remaining sequence and NMR references provide context. The fixed TrureTuring theorem concerns the negation of this same proposition.",
+  "source_digest": "82742f417006483ce9192833f6886b06d01b27d2bf704976b56c1f879cf6425d",
+  "target_id": "proposition"
+}
